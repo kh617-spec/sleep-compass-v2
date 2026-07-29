@@ -23,10 +23,14 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
+    :root {
+        color-scheme: light !important;
+    }
+
+    html, body, [data-testid="stAppViewContainer"], .stApp {
         background:
             radial-gradient(circle at top right, #eef1ff 0%, transparent 35%),
-            linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+            linear-gradient(180deg, #fafbff 0%, #ffffff 100%) !important;
     }
 
     .main .block-container {
@@ -36,12 +40,12 @@ st.markdown(
     }
 
     .hero-card {
-        padding: 2.2rem 2rem;
-        border-radius: 24px;
-        color: white;
-        background: linear-gradient(135deg, #18234f 0%, #5067b3 100%);
-        box-shadow: 0 14px 34px rgba(31, 45, 95, 0.20);
-        margin-bottom: 1.5rem;
+        padding: 2.2rem 2rem !important;
+        border-radius: 24px !important;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #18234f 0%, #5067b3 100%) !important;
+        box-shadow: 0 14px 34px rgba(31, 45, 95, 0.20) !important;
+        margin-bottom: 1.5rem !important;
     }
 
     .hero-title {
@@ -99,15 +103,18 @@ st.markdown(
         box-shadow: 0 10px 28px rgba(31,45,95,0.07);
     }
 
+    div[data-testid="stButton"] > button,
+    div[data-testid="stFormSubmitButton"] > button,
     .stButton > button,
     .stFormSubmitButton > button {
-        width: 100%;
-        border-radius: 12px;
-        border: none;
-        padding: 0.8rem 1rem;
-        font-weight: 700;
-        color: white;
-        background: linear-gradient(90deg, #27366f 0%, #5268b5 100%);
+        width: 100% !important;
+        border-radius: 12px !important;
+        border: none !important;
+        padding: 0.8rem 1rem !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        background: linear-gradient(90deg, #27366f 0%, #5268b5 100%) !important;
+        box-shadow: 0 6px 16px rgba(39, 54, 111, 0.16) !important;
     }
 
     /* PC・スマホ共通の文字色 */
@@ -873,9 +880,33 @@ def show_home() -> None:
 
     st.markdown(
         """
-        <div class="hero-card">
-            <p class="hero-title">🌙 Sleep Compass</p>
-            <p class="hero-subtitle">
+        <div
+            class="hero-card"
+            style="
+                padding:2.2rem 2rem;
+                border-radius:24px;
+                color:#ffffff;
+                background:linear-gradient(135deg,#18234f 0%,#5067b3 100%);
+                box-shadow:0 14px 34px rgba(31,45,95,0.20);
+                margin-bottom:1.5rem;
+            "
+        >
+            <p
+                class="hero-title"
+                style="font-size:2.7rem;font-weight:800;margin:0;color:#ffffff;"
+            >
+                🌙 Sleep Compass
+            </p>
+            <p
+                class="hero-subtitle"
+                style="
+                    margin-top:0.7rem;
+                    font-size:1.08rem;
+                    line-height:1.8;
+                    color:#ffffff;
+                    opacity:0.94;
+                "
+            >
                 あなたに合った睡眠改善への道しるべ。<br>
                 154名の研究データをもとに、睡眠タイプと改善の優先順位を可視化します。
             </p>
