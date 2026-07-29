@@ -27,7 +27,20 @@ https://sleep-compass-v2.streamlit.app/
 
 ---
 
+## 🏠 Home
+
+![Home](images/home.png)
+
+## 📝 Diagnosis
+
+![Diagnosis](images/diagnosis.png)
+
+## 📊 Result
+
+![Result](images/result.png)
 # 🧠 Analysis
+
+---
 
 このアプリは154名の匿名アンケートデータを分析し、
 クラスタリングによって睡眠タイプを分類しています。
@@ -73,14 +86,4 @@ https://sleep-compass-v2.streamlit.app/
 Kaori Hashiuchi
 
 Management Dietitian × Data Analyst
-## 🏠 Home
 
-![Home](images/home.png)
-
-## 📝 Diagnosis
-
-![Diagnosis](images/diagnosis.png)
-
-## 📊 Result
-
-![Result](images/result.png)
