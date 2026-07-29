@@ -130,8 +130,14 @@ st.markdown(
         color: #ffffff !important;
     }
 
-    [data-testid="stSidebarNav"] {
-        display: none;
+    [data-testid="stSidebar"],
+    [data-testid="stSidebarNav"],
+    section[data-testid="stSidebar"] {
+        display: none !important;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        margin-left: 0 !important;
     }
 
     @media (max-width: 640px) {
@@ -730,8 +736,100 @@ def go_to(page_name: str) -> None:
 
 
 def scroll_to_top() -> None:
-    """別ページ遷移を使うため、追加のスクロール処理は不要。"""
-    return
+    """Streamlit本体の実際のスクロール領域を探して、ページ上部へ戻す。"""
+    components.html(
+        """
+        <script>
+        (() => {
+            const parentWindow = window.parent;
+            const parentDocument = parentWindow.document;
+
+            const resetScroll = () => {
+                try {
+                    parentWindow.history.scrollRestoration = "manual";
+                } catch (error) {
+                    console.log(error);
+                }
+
+                const knownSelectors = [
+                    '[data-testid="stAppViewContainer"]',
+                    '[data-testid="stMain"]',
+                    '[data-testid="stMainBlockContainer"]',
+                    'section.main',
+                    '.main',
+                    '.stMain'
+                ];
+
+                const targets = [];
+
+                knownSelectors.forEach((selector) => {
+                    parentDocument.querySelectorAll(selector).forEach((element) => {
+                        targets.push(element);
+                    });
+                });
+
+                [
+                    parentDocument.scrollingElement,
+                    parentDocument.documentElement,
+                    parentDocument.body
+                ].forEach((element) => {
+                    if (element) targets.push(element);
+                });
+
+                // Streamlitのバージョン差に対応するため、
+                // 実際にスクロール可能な要素も自動検出する。
+                parentDocument.querySelectorAll('body *').forEach((element) => {
+                    const style = parentWindow.getComputedStyle(element);
+                    const overflowY = style.overflowY;
+                    const isScrollable =
+                        element.scrollHeight > element.clientHeight + 20 &&
+                        (overflowY === 'auto' ||
+                         overflowY === 'scroll' ||
+                         overflowY === 'overlay');
+
+                    if (isScrollable) targets.push(element);
+                });
+
+                [...new Set(targets)].forEach((target) => {
+                    try {
+                        target.scrollTop = 0;
+                        if (typeof target.scrollTo === 'function') {
+                            target.scrollTo({
+                                top: 0,
+                                left: 0,
+                                behavior: 'instant'
+                            });
+                        }
+                    } catch (error) {
+                        console.log(error);
+                    }
+                });
+
+                parentWindow.scrollTo(0, 0);
+            };
+
+            resetScroll();
+
+            // Streamlitの描画完了後にも繰り返し実行する。
+            [50, 120, 250, 450, 750, 1100, 1600, 2200].forEach((delay) => {
+                setTimeout(resetScroll, delay);
+            });
+
+            let frameCount = 0;
+            const repeatWithAnimationFrame = () => {
+                resetScroll();
+                frameCount += 1;
+                if (frameCount < 90) {
+                    parentWindow.requestAnimationFrame(repeatWithAnimationFrame);
+                }
+            };
+            parentWindow.requestAnimationFrame(repeatWithAnimationFrame);
+        })();
+        </script>
+        """,
+        height=0,
+        scrolling=False,
+    )
 
 
 def show_type_image(info: dict, width: int = 280) -> None:
