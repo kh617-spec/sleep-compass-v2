@@ -23,72 +23,10 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    :root {
-        color-scheme: light;
-    }
-
-    html, body, [data-testid="stAppViewContainer"], .stApp {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-    }
-
     .stApp {
         background:
             radial-gradient(circle at top right, #eef1ff 0%, transparent 35%),
             linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
-    }
-
-    /* スマホのダークモードでも、白背景上の文字を濃色で固定 */
-    .stApp p,
-    .stApp li,
-    .stApp label,
-    .stApp h1,
-    .stApp h2,
-    .stApp h3,
-    .stApp h4,
-    .stApp h5,
-    .stApp h6,
-    .stApp [data-testid="stMarkdownContainer"],
-    .stApp [data-testid="stWidgetLabel"],
-    .stApp [data-testid="stMetricLabel"],
-    .stApp [data-testid="stMetricValue"] {
-        color: #1f2937 !important;
-    }
-
-    .description-card,
-    .advice-card,
-    .insight-card {
-        color: #1f2937 !important;
-    }
-
-    /* 濃い背景上は白文字を維持 */
-    .hero-card,
-    .hero-card *,
-    .result-card,
-    .result-card *,
-    .stButton > button,
-    .stButton > button *,
-    .stFormSubmitButton > button,
-    .stFormSubmitButton > button * {
-        color: #ffffff !important;
-    }
-
-    /* 上の一般文字色指定より優先し、濃いカード内は確実に白文字にする */
-    .stApp .hero-card,
-    .stApp .hero-card p,
-    .stApp .hero-card span,
-    .stApp .hero-card strong,
-    .stApp .hero-card div,
-    .stApp .hero-card [data-testid="stMarkdownContainer"],
-    .stApp .hero-card [data-testid="stMarkdownContainer"] *,
-    .stApp .result-card,
-    .stApp .result-card p,
-    .stApp .result-card span,
-    .stApp .result-card strong,
-    .stApp .result-card div,
-    .stApp .result-card [data-testid="stMarkdownContainer"],
-    .stApp .result-card [data-testid="stMarkdownContainer"] * {
-        color: #ffffff !important;
     }
 
     .main .block-container {
@@ -170,6 +108,55 @@ st.markdown(
         font-weight: 700;
         color: white;
         background: linear-gradient(90deg, #27366f 0%, #5268b5 100%);
+    }
+
+    /* PC・スマホ共通の文字色 */
+    .stApp,
+    .stApp p,
+    .stApp label,
+    .stApp span,
+    .stApp div {
+        color: #172033;
+    }
+
+    .hero-card,
+    .hero-card *,
+    .result-card,
+    .result-card *,
+    .stButton > button,
+    .stButton > button *,
+    .stFormSubmitButton > button,
+    .stFormSubmitButton > button * {
+        color: #ffffff !important;
+    }
+
+    [data-testid="stSidebarNav"] {
+        display: none;
+    }
+
+    @media (max-width: 640px) {
+        .main .block-container {
+            padding-top: 1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .hero-card {
+            padding: 1.5rem 1.25rem;
+            border-radius: 20px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+        }
+
+        .result-card {
+            padding: 1.4rem 1rem;
+        }
     }
     </style>
     """,
@@ -720,17 +707,8 @@ def render_personal_summary(result: dict) -> None:
 
 
 # ==================================================
-# URLベースの画面管理
+# ページ管理
 # ==================================================
-VALID_PAGES = {
-    "home",
-    "simple",
-    "simple_result",
-    "detail",
-    "detail_result",
-    "about",
-}
-
 if "simple_result" not in st.session_state:
     st.session_state.simple_result = None
 
@@ -738,33 +716,21 @@ if "detail_result" not in st.session_state:
     st.session_state.detail_result = None
 
 
-def current_page() -> str:
-    page = st.query_params.get("page", "home")
-    if isinstance(page, list):
-        page = page[0] if page else "home"
-    return page if page in VALID_PAGES else "home"
-
-
 def go_to(page_name: str) -> None:
-    """Streamlitの正式なページ切り替え機能で画面を移動する。"""
-    result_pages = {
+    """Streamlitの正式なマルチページ機能で画面を切り替える。"""
+    page_map = {
+        "home": "app.py",
+        "simple": "pages/simple.py",
         "simple_result": "pages/simple_result.py",
+        "detail": "pages/detail.py",
         "detail_result": "pages/detail_result.py",
+        "about": "pages/about.py",
     }
-
-    if page_name in result_pages:
-        st.switch_page(result_pages[page_name])
-        return
-
-    if page_name not in {"home", "simple", "detail", "about"}:
-        page_name = "home"
-
-    st.session_state["_main_page"] = page_name
-    st.switch_page("app.py")
+    st.switch_page(page_map.get(page_name, "app.py"))
 
 
 def scroll_to_top() -> None:
-    """別ページ遷移を使用するため、追加のJavaScript処理は不要。"""
+    """別ページ遷移を使うため、追加のスクロール処理は不要。"""
     return
 
 
