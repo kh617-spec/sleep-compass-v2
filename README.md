@@ -1,5 +1,6 @@
 # 🌙 Sleep Compass
 
+The application visualizes sleep patterns and provides personalized suggestions using Python and Streamlit.
 > **A data-driven sleep assessment web application built with Python and Streamlit.**
 
 Sleep Compass は、睡眠習慣に関する質問から睡眠タイプを診断し、
