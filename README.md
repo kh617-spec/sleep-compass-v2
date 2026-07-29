@@ -73,3 +73,14 @@ https://sleep-compass-v2.streamlit.app/
 Kaori Hashiuchi
 
 Management Dietitian × Data Analyst
+## 🏠 Home
+
+![Home](images/home.png)
+
+## 📝 Diagnosis
+
+![Diagnosis](images/diagnosis.png)
+
+## 📊 Result
+
+![Result](images/result.png)
